@@ -46,16 +46,16 @@ export default async function ItemPage({
           </div>
         )}
 
-        <div className="mt-8 pt-6 border-t border-border">
+        <div className="mt-8 pt-6">
           <MarkdownContent content={item.content} />
         </div>
 
-        <div className="mt-10 pt-8 border-t border-border">
+        <div className="mt-10 pt-8">
           <p className="section-label mb-3">Frontmatter</p>
           <pre className="code-block">{JSON.stringify(item.data, null, 2)}</pre>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-border">
+        <div className="mt-8 pt-6">
           <p className="section-label mb-2">API endpoint</p>
           <p className="text-[12px] font-mono" style={{ color: 'var(--muted-foreground)' }}>
             GET /api/collections/{name}/{slug}
