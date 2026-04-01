@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { getCollections } from '@/lib/content'
-import { InstallSnippet } from '@/components/install-snippet'
 
 function ChevronRight() {
   return (
@@ -77,11 +76,6 @@ export default async function Home() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-border">
-          <p className="section-label mb-3">Install</p>
-          <InstallSnippet />
-        </div>
-
-        <div className="mt-8 pt-8 border-t border-border">
           <p className="section-label mb-3">API</p>
           <div className="flex flex-col gap-2">
             {[
