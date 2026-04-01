@@ -15,9 +15,7 @@ Skrip turns plain markdown files into structured APIs. No databases, no dashboar
 
 Add Skrip to your project and point it at a content directory. Your files become the schema.
 
-```bash
-bun add skrip
-```
+<!-- install-snippet -->
 
 ## Creating Your First Collection
 
