@@ -6,10 +6,10 @@ const managers = ['npm', 'pnpm', 'yarn', 'bun'] as const
 type Manager = (typeof managers)[number]
 
 const commands: Record<Manager, string> = {
-  npm: 'npm install @boihendo/skrip',
-  pnpm: 'pnpm add @boihendo/skrip',
-  yarn: 'yarn add @boihendo/skrip',
-  bun: 'bun add @boihendo/skrip',
+  npm: 'npm install skriplet',
+  pnpm: 'pnpm add skriplet',
+  yarn: 'yarn add skriplet',
+  bun: 'bun add skriplet',
 }
 
 function CopyIcon() {
