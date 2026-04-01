@@ -5,9 +5,15 @@ order: 1
 description: What Skrip is, what it's for, and how it works.
 ---
 
-# Introduction
-
 Skrip is a headless CMS engine for file-based markdown content. It reads a directory of markdown files, parses their frontmatter into structured data, and exposes everything through a clean JSON API.
+
+## Installation
+
+Install the package using your preferred package manager:
+
+<!-- install-snippet -->
+
+Requires Node.js 18 or later.
 
 ## Core Concepts
 
