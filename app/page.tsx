@@ -1,65 +1,92 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { getCollections } from '@/lib/content'
 
-export default function Home() {
+export default async function Home() {
+  const collections = await getCollections()
+  const total = collections.reduce((n, c) => n + c.count, 0)
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-surface">
+      {/* Logo */}
+      <header className="center-col pt-10 pb-6">
+        <Link href="/" className="logo-mark">
+          <span className="dot" />
+          <span className="logo-text">Skrip</span>
+        </Link>
+      </header>
+
+      <section className="center-col py-10">
+        {/* Hero headline */}
+        <h1 className="heading-xl">
+          write your story.
+          <br />
+          curated with markdown.
+        </h1>
+
+        <p className="body-muted mt-5 max-w-[420px]">
+          Skrip is a lightweight headless CMS that uses plain markdown files as
+          structured content. Drop files in a folder, get a clean JSON API back.
+          No database, no dashboard.
+        </p>
+
+        {/* Key features */}
+        <div className="mt-12">
+          <h2 className="heading-lg mb-5">Key features</h2>
+          {[
+            'File-based content — no database',
+            'Frontmatter as your schema',
+            'Zero-config JSON API',
+            'Works with any framework',
+            'Version-controlled by default',
+          ].map((f) => (
+            <div key={f} className="feature-row">
+              <span>{f}</span>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Collections */}
+        <div className="mt-14">
+          <div className="flex items-baseline justify-between mb-5">
+            <h2 className="heading-lg">Collections</h2>
+            <span className="body-muted text-sm">
+              {total} {total === 1 ? 'item' : 'items'}
+            </span>
+          </div>
+
+          {collections.map((col) => (
+            <Link
+              key={col.name}
+              href={`/collections/${col.name}`}
+              className="collection-card group"
+            >
+              <div>
+                <p className="font-sans text-[16px] font-medium">{col.name}</p>
+                <p className="body-muted text-[13px] mt-0.5">
+                  {col.count} {col.count === 1 ? 'item' : 'items'}
+                </p>
+              </div>
+              <span className="arrow-icon" aria-hidden>→</span>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
-  );
+
+        {/* API reference footer */}
+        <div className="mt-14 pt-8 border-t border-border">
+          <p className="section-label mb-4">API</p>
+          <div className="flex flex-col gap-2">
+            {[
+              'GET /api/collections',
+              'GET /api/collections/:name',
+              'GET /api/collections/:name/:slug',
+            ].map((ep) => (
+              <p key={ep} className="text-[13px] font-mono" style={{ color: 'var(--muted-foreground)' }}>
+                {ep}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
