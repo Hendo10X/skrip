@@ -72,7 +72,7 @@ export default async function CollectionPage({
           <div className="border-b border-border" />
         </div>
 
-        <div className="mt-8 pt-6 border-t border-border">
+        <div className="mt-8">
           <p className="text-[12px] font-mono" style={{ color: 'var(--muted-foreground)' }}>
             GET /api/collections/{name}
           </p>
