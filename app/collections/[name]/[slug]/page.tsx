@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getItem } from '@/lib/content'
+import { MarkdownContent } from '@/components/markdown-content'
 
 export default async function ItemPage({
   params,
@@ -17,14 +18,14 @@ export default async function ItemPage({
 
   return (
     <main className="min-h-screen bg-surface">
-      <header className="center-col pt-10 pb-6">
+      <header className="center-col pt-6 pb-4">
         <Link href="/" className="logo-mark">
-          <span className="dot" />
-          <span className="logo-text">Skrip</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/Skrip.svg" alt="Skrip" width={58} height={23} />
         </Link>
       </header>
 
-      <section className="center-col py-10">
+      <section className="center-col pt-4 pb-16">
         <div className="breadcrumb">
           <Link href="/" className="crumb-link">collections</Link>
           <span className="crumb-sep">/</span>
@@ -33,10 +34,10 @@ export default async function ItemPage({
           <span className="font-mono text-[12px]">{slug}</span>
         </div>
 
-        <h1 className="heading-xl mt-4">{title ?? slug}</h1>
+        <h1 className="heading-xl mt-3">{title ?? slug}</h1>
 
         {pinnedMeta.length > 0 && (
-          <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">
+          <div className="flex flex-wrap gap-x-5 gap-y-1 mt-2">
             {pinnedMeta.map(([k, v]) => (
               <span key={k} className="meta-tag">
                 {k}: {String(v)}
@@ -45,18 +46,15 @@ export default async function ItemPage({
           </div>
         )}
 
-        {/* Markdown content */}
-        <div className="mt-10 pt-8 border-t border-border">
-          <pre className="content-body whitespace-pre-wrap break-words">{item.content}</pre>
+        <div className="mt-8 pt-6 border-t border-border">
+          <MarkdownContent content={item.content} />
         </div>
 
-        {/* Structured data */}
         <div className="mt-10 pt-8 border-t border-border">
-          <p className="section-label mb-4">Frontmatter</p>
+          <p className="section-label mb-3">Frontmatter</p>
           <pre className="code-block">{JSON.stringify(item.data, null, 2)}</pre>
         </div>
 
-        {/* API endpoint */}
         <div className="mt-8 pt-6 border-t border-border">
           <p className="section-label mb-2">API endpoint</p>
           <p className="text-[12px] font-mono" style={{ color: 'var(--muted-foreground)' }}>
