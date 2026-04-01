@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Karla, Instrument_Serif } from 'next/font/google'
+import { Karla, DM_Sans } from 'next/font/google'
 import './globals.css'
 import { cn } from '@/lib/utils'
 
@@ -9,11 +9,9 @@ const karla = Karla({
   display: 'swap',
 })
 
-const instrumentSerif = Instrument_Serif({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument-serif',
+  variable: '--font-dm-sans',
   display: 'swap',
 })
 
@@ -30,7 +28,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn('h-full antialiased', karla.variable, instrumentSerif.variable)}
+      className={cn('h-full antialiased', karla.variable, dmSans.variable)}
     >
       <body className="min-h-full font-sans">{children}</body>
     </html>

@@ -6,7 +6,7 @@
 @theme inline {
   --font-sans: var(--font-karla);
   --font-mono: var(--font-geist-mono, ui-monospace, monospace);
-  --font-heading: var(--font-instrument-serif);
+  --font-heading: var(--font-dm-sans);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -87,7 +87,7 @@
 
 /* ─── Typography ─────────────────────────────────────────── */
 .heading-xl {
-  font-family: var(--font-instrument-serif);
+  font-family: var(--font-dm-sans);
   font-size: clamp(26px, 5vw, 32px);
   font-weight: 400;
   line-height: 1.18;
@@ -96,7 +96,7 @@
 }
 
 .heading-lg {
-  font-family: var(--font-instrument-serif);
+  font-family: var(--font-dm-sans);
   font-size: clamp(20px, 3vw, 24px);
   font-weight: 400;
   line-height: 1.25;
@@ -230,7 +230,7 @@
   color: var(--foreground);
 }
 .prose h1 {
-  font-family: var(--font-instrument-serif);
+  font-family: var(--font-dm-sans);
   font-size: clamp(22px, 4vw, 28px);
   font-weight: 400;
   line-height: 1.2;
@@ -239,7 +239,7 @@
   margin-bottom: 0.75rem;
 }
 .prose h2 {
-  font-family: var(--font-instrument-serif);
+  font-family: var(--font-dm-sans);
   font-size: clamp(18px, 3vw, 22px);
   font-weight: 400;
   line-height: 1.25;
